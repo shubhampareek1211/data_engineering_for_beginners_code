@@ -155,7 +155,7 @@ TBLPROPERTIES (
 """)
 
 
-def upsert_data(data_name, data_path=Path("/home/airflow/notebooks/data")):
+def upsert_data(data_name, data_path=Path(__file__).resolve().parent / "data"):
     csv_path = data_path / f"{data_name}.csv"
     logger.info(f"Reading {data_name} data from {str(csv_path)}")
     df = (
